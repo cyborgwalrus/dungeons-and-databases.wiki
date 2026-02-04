@@ -1,5 +1,6 @@
 # Report index
 * [Group information](home)
+* [DL0. Game Design](Game-Design)
 * [DL1. API description](API-description)
 * [DL2. Database](Database)
 * [DL3. API implementation](API-implementation)
