@@ -1,0 +1,26 @@
+@startuml
+top to bottom direction
+hide empty members
+hide empty methods
+hide circles
+
+Player "1" -- "0..*" Character : has >
+Character "1" -- "1" Inventory : has >
+Character "1" -- "0..6" EquippedItem : carries >
+Character "1" -- "1" Stats : has >
+Character "1" -- "1" Level : has >
+
+Inventory "1" -- "0..*" Item : contains >
+Item "1" -- "0..*" Attribute : has >
+EquippedItem "1" -- "1" Item : is >
+EquippedItem "1" -- "1..*" Stats : Increases >
+
+Dungeon "1" -- "0..*" Encounter : contains >
+Encounter "1" -- "0..1" Monster : has >
+Monster "1" -- "1" MonsterType : is >
+Encounter "1" -- "0..1" Level : increases >
+Encounter "1" -- "0..1" Loot : has >
+Loot "1" -- "0..*" Item : contains >
+
+Character "1" -r- "0..1" Encounter : fights >
+

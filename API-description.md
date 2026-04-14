@@ -1,154 +1,118 @@
-# Important information for Deadline 1
-
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 1** *(see course information at [Lovelace](http://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/))*
-
----
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
-</summary>
-
-<bloquote>
-This chapter must provide a good overview of the Web API that your group is going to develop during the course, and some insight into the (imaginary) microservice architecture it will be a part of. You should not focus in implementation aspects such as database structure,  interfaces or the request/responses formats. We recommend that you look into existing APIs (see Related work below) before writing the description for your own API.
-
-<h3>Chapter GOALS:</h3>
-<ol>
-<li>Understand what is an API</li>
-<li>Describe the project topic API</li>
-<li>Describe how the API would be used as part of a larger architecture</li>
-</ol>
-</bloquote>
-
-</details>
-
----
-
-<details>
-<summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 5 points)</strong>
-</summary>
-
-<bloquote>
-You can get a maximum of 5 points after completing this Chapter. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
-
-</details>
-
----
-
 # RESTful API description
+
 ## Overview
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
+The Dungeons and Databases API allows compatible game clients to play a simple dungeon-crawling role-playing game. The player uses their character enter a dungeon and fight monsters to grow stronger with every foe defeated, or be forced to return empty-handed if their health drops to zero.  
 
-Describe the API you are going to implement. Also describe the larger imaginary architecture that would exist around that API - while you do not need to implement these other components, they will be helpful in imagining context for your API. Your API will be a component that stores, and offers an interface to, some important data in the larger ecosystem. Think about a larger system, and then take out one key piece to examine - this will be your API.
+When they player's backpack is overflowing with powerful items, or their health has dropped dangerously low, they can attempt to run away. If the dice roll succeeds, they can keep their hard-earned loot and return to the home screen. If roll fails, they will take damage from the monster and have to roll again.
 
-Describe the API briefly and comment what is the main functionality that it exposes. Focus in the API not in any specific application that is using this API. Take into account that in the end, a Web API is an encapsulated functionality as well as the interface to access that functionality. Remember that your API is just one part of a larger machine. It does not need to do everything. There will be other components in the system to do those things. This course focuses on creating a small API in detail - thinking too big from the start will drown you in work later. 
+Back at the home screen, the player can press the `reforge all` button to combine items together to craft stronger +1 versions. Pressing the `Equip best items` button equips the best item from the inventory. With the new powerful items, the player can return into the dungeon, delving deeper to obtain even more powerful loot.
 
-A really short version of an overview for the RESTful Web API could be: 
+### Character
 
-<em>“The discussion forum Web API offers different functionalities to structure non-real-time conversations among the people of a group about topics they are interested in certain topic. Messages are grouped in Threads, that at the same time are grouped in Topics. The messages are accessible to anyone, but posts can only be created by providing credentials of a registered user [...] This API could exist as part of an online learning environment system where it is responsible for offering discussion forum features that can be included in other components of the learning environment. For example, a programming task (managed by a different component) can include its own discussion board managed by the discussion forum API[...]“</em>
+Each player has a single character that is stored in the client or imported from the backend database.
 
-</bloquote>
+Characters gain experience and obtain loot by fighting enemies in the dungeon. Experience is used to level up, which increases the character's base stats. The looted items can be equipped on the character to add bonus stats or combined with other similar items to creates stronger versions. If the player escapes the dungeon safely, the looted items are stored in their character's inventory.
 
-</details>
+### Inventory
+
+Inventory is used equip items to increase the player character's stats, store unequipped items and forge them together into stronger versions.
+
+### Item
+
+Players can increase their character's stats by equipping items. Each items has stats that will be applied to the character once the item is equipped into the right equipment slot (for example, weapons give damage and can only be equipped in the weapon slot).
+
+### Forge
+
+The player can use the forge to make their equipment stronger by combining three copies of an item into a stronger +1 version. To streamline gameplay, the forging is done automatically to the player's whole inventory.
+
+### Dungeon
+
+When the player enter the dungeon, they are locked into the run until they manage to escape safely or are defeated. While in the dungeon, the player is constantly attacked by monsters, and have to fight them one-by-one. They player can choose between rolling a die to to run away, or attack the monster. If they player attacks or fails to run away, the monster attacks them. If the players health drops to zero, they are defeated and lose all the loot they have obtained. If the monster is defeated, the player obtains loot and have a chance to level up, increasing their base stats.
+
+### Encounter
+
+Each dungeon is a series of back-to-back encounters. At the beginning of an encounter, a random monster is selected for the player to fight. If the player defeats the monster, the encounter ends. At the end of an encounter, the player character has a chance to level up, and obtains random loot. The player can then run away with their loot or start a new encounter.
+
+### Monster
+
+Monsters of different types live in the dungeon. Each monster type has unique base stats.
 
 ---
-
-:pencil2: *Write your description here*
-
----
-
 
 ## Main concepts and relations
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-<strong>Identify and define</strong> the <strong>main concepts</strong> and describe the <strong>relations</strong> among them textually. Roughly, a concept is a real-world entity that is expected to be of interest to users or other services. This section will be a guideline for choosing your resources to implement in Deadline 3. Students should remember that some of the concepts might not be a resource by themselves, but just a part of it (resource property). In this section, students should not describe the RESTful resources, but identify which are the main ideas of the API. Do not forget to include the relations among the concepts.
+![entity diagram](docs/entity-diagram.png)
 
-A description of the main concepts for the Forum API could be: 
-
-<em>"The API permits users send messages. The forum contains a list of categories and a list of users. Each category specifies a name, a description and a thread. A thread is [...]The forum may contain 0 or more categories… Each category may have 0 or more threads… Users can write and read messages to a forum thread. A user has a profile, basic information, activity information (stores, for instance, all the messages sent by a user, the messages marked as favorites). [...]The user history contains information of the last 30 messages sent by the user.[…]"</em>
-
-Include a diagram which shows the relations among concepts.
-
-This section is important because it outlines the concepts that you will later implement. In particular, the diagram defined here will follow you throughout the project report and you will be adding more details to it. 
-
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Write your text here and draw the diagram*
+- Each player has a password and multiple named characters in the database. The player uses the password and character name to login to the character's home screen. Logging in to a character creates a JWT token which will be used to authenticate API endpoints.
+- Each character has level, stats and an inventory.
+- The inventory stores items obtained from dungeon. One item of each type can be equipped to apply their stats to the player character.
+- The player can use the forge to make their items stronger. If the player chooses to reforge their items, the game loops over their equipped and unequipped items, replacing every three copies of an item into a stronger +1 version with twice the stats.
+- Trash bin can be used to delete items from the inventory.
+- Entering a dungeon forces the player into an encounter, where they have to fight monsters.
+- For each encounter, a random monster type is picked and the monster's base stats are scaled to match the player's stats.
 
 ---
 
 ## API consumers
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-Describe at least one client and one service that could use your Web API. You must explain here what is the functionality provided by the client/service, and how it uses the Web API to implement this functionality. 
-</bloquote>
+### Game client
 
-</details>
+Used to play the game. The player logs into a character's home screen using their password and the character's name. If the login is successful, a JWT token is created and the character is retrieved from the API. The character is stored in the client as a JSON object for displaying it's stats and inventory in the UI, while the authorative master copy is stored in the database. The client interacts with the API by calling API endpoints which modify database character and return an updated version to update the UI.
 
----
+### Admin client
 
-:pencil2: *Write your text here*
-
-
+Admin panel for modifying entities in the backend database. Authenticated admins have access to endpoints forbidden to game clients that could be used for cheating or undermining game integrity. The admin can view metrics about the characters stored in the database; and  create, modify or delete characters, items and monsters.
 
 ## Related work
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-Find at least one API that resembles the functionality provided by yours. Provide a link to the API documentation. Explain in detail the functionality provided by the API. Classify the API according to its type (RPC, CRUD REST, pure REST, hypermedia driven ...) justifying your selection with examples from the API. 
+### <https://github.com/esack7/RESTful-API-Game>
 
-Finally, provide at least one example client that uses this API explaining a bit what it is doing and how it is using the API.
+Restful API for a text-based game where the player uses POSTMAN API client to login, create a game and move between rooms in a maze. The maze has a monster that will kill the player if the player steps into the same room with it. The player can move to run away from the monster, or kill it by throwing a fireball into the room. Moving and throwing fireballs is done by picking an adjacent room east, west, north or south of the current room.
 
-The purpose of this task is to get more familiar with what an API is. This will be helpful in describing your own API. Therefore, it is recommended to do this section after you have decided the topic of your project but before writing your API description.
-</bloquote>
+### REST API
 
-</details>
+#### /api/signup/
+
+- *POST* JSON object with username, password and email to login
+  - Unauthenticated
+  - Responds with API token for authenticating rest of the endpoints
+
+#### /api/signin/
+
+- *GET* new API token
+  - HTTP basic authentication using username and password
+
+#### /api/game/
+
+- *POST* JSON object with mapName to create a new game
+  - Responds with gameID and first line of game text
+
+#### /api/game/<gameID>/move/<direction>
+
+- *PUT* move character in game `gameID` to the next room in `direction`
+  - Responds with updated game text
+
+#### /api/game/<gameID>/attack/<direction>
+
+- *PUT* throw fireball in game `gameID` into the adjacent room in `direction`
+
+### Client
+
+The game doesn't have a separate client. One way to play the game is to use API clients such as POSTMAN to send HTTP requests by hand. The player signs up and uses the received API token in HTTP request headers to authenticate. The game is played by manually writing JSON objects and sending them to the right API endpoint. The API responds with updated game text that is changes depending on distance from the monster and move directions available in the room.
 
 ---
 
+## Use of AI
 
-
-:pencil2: *Write your text here*
-
----
-
-# Use of AI
+GPT-5 mini agents were used to create gameplay prototype of the game composed of a HTML+JS frontend and a Python Flask backend API. The prototype was used iterate on gameplay concepts will serve as a basis for the API design and implementation.
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+## Resources allocation
 
----
-
-
-# Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|**Task**|**Student**|**Estimated time**|
+|:------:|:----------:|:----------------:|
+|Prototype|Matias|8h|
+|Prototype|Laki|8h|
+|API description|Matias|4h|
