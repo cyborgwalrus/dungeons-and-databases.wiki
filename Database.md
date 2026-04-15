@@ -9,25 +9,6 @@ The database was populated with example data such as character items and enemy e
 
 <img width="1128" height="636" alt="image" src="https://github.com/user-attachments/assets/e2d7d4e2-993c-43fb-886f-b8ed11778b8d" />
 
-### User
-The User table represents a player account. Each user has a unique username and password and can own multiple characters.
-
-### Character
-The Character table represents a playable character. Each character belongs to a user and contains basic attributes such as level, health, and damage.
-
-### Inventory
-The Inventory table stores the items owned by a character. Each character has exactly one inventory.
-
-### ItemType
-The ItemType table defines item templates, such as weapons or armor, including their stats like bonus health and bonus attack. These can be later used in slot restrictions or adding to character stats.
-
-### EnemyType
-This table consists the stats of the enemy like health, damage and descriptions. 
-
-### Encounter
-The Encounter table consists different kind of enemys like skeletons, goblins and even dragons. 
-
-
 
 # Database design and implementation
 
@@ -113,56 +94,16 @@ base_damage | int | Base damage |  
 
 ---
 
-<img width="1128" height="636" alt="image" src="https://github.com/user-attachments/assets/e2d7d4e2-993c-43fb-886f-b8ed11778b8d" />
-
-
-## Database implementation
-<details>
-<summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
-
-<bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-<li>The ORM models and functions</li>
-<li>A <var>.sql dump</var> (or similar data structure) of a database or the <var>.db file</var> (if you are using SQlite). The provided document must contain enough information to replicate your database. You must provide a populated database in order to test your models.</li>
-<li>The scripts used to generate your database (if any)</li>
-
-<li>A README.md file containing:
-	<ul>
-		<li>All dependencies (external libraries) and how to install them</li>
-		<li>Define database (MySQL, SQLite, MariaDB, MongoDB...) and version utilized</li>
-		<li>Instructions how to setup the database framework and external libraries you might have used, or a link where it is clearly explained. </li>
-		<li>Instructions on how to setup and populate the database.</li>
-	</ul>
-</li>
-<li> If you are using python a `requirements.txt` with the dependencies</li>
-</ol>
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
-
----
-
 # Use of AI
 
 ---
-
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+ChatGPT 5.3 was used to help with dbdiagram code and database table 
 
 ---
 
 # Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+| Prototype | Hla | 4h |
+| Prototype | Matias | 4h |
+| Database documentation | Hla | 4h | 
