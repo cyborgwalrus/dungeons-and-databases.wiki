@@ -77,23 +77,63 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-Attribute | Type | Description | Relations
+User | Type | Description | Relations
 -- | -- | -- | --
 id | int | User ID | PK
 username | string | Username | unique
 password | string | Password |  
 
 
-Attribute | Type | Description | Relations
+Character | Type | Description | Relations
 -- | -- | -- | --
-id | int | Character ID | PK
-user_id | int | Owner user | FK → User.id
+id | int | Character ID | User_id
+user_id | int | Owner user | character_id
 name | string | Name |  
 level | int | Level |  
 hp | int | Health |  
 damage | int | Damage |  
 
+Inventory | Type | Description | Relations
+-- | -- | -- | --
+id | int | Inventory ID | PK
+character_id | int | Owner character | inventory_id
 
+
+ItemType | Type | Description | Relations
+-- | -- | -- | --
+id | int | Item type ID | Item_type_id
+level | int | Item level | 
+name | string | Item name |  
+description | string | Description |  
+bonus_health | int | HP bonus |  
+bonus_attack | int | Attack bonus |  
+
+Item | Type | Description | Relations
+-- | -- | -- | --
+id | int | Item ID |
+item_type_id | int | Item type |  ItemType.id
+inventory_id | int | Inventory owner | Inventory.id
+quantity | int | Amount |  
+is_equipped | boolean | Equipped state |  
+is_loot | boolean | Loot state |  
+
+
+Encounter | Type | Description | Relations
+-- | -- | -- | --
+id | int | Encounter ID |
+character_id | int | Player character | Character.id
+enemy_type_id | int | Enemy type | EnemyType.id
+enemy_hp | int | Current HP |  
+enemy_damage | int | Current damage |  
+
+
+EnemyType | Type | Description | Relations
+-- | -- | -- | --
+id | int | Enemy type ID | Encounter.enemy_type_id
+name | string | Name |  
+description | string | Description |  
+base_hp | int | Base HP |  
+base_damage | int | Base damage |  
 
 ---
 
