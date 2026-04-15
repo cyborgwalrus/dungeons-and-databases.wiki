@@ -77,18 +77,23 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2:
-
-User | ID | Username | Password | Relations
--- | -- | -- | -- | --
-Name of the attribute | Attribute type | Values that the type can take | Description of the attribute | Uniqueness, default, keys and foreign keys
-id | int | Positive integer | Userin yksilöllinen tunniste | Primary key, auto increment
-username | varchar | Text | Käyttäjän käyttäjänimi | Not null, unique
-password | varchar | Text | Käyttäjän salasana | Not null
-relations | - | - | User voi omistaa useita hahmoja | Character.user_id → User.id
+Attribute | Type | Description | Relations
+-- | -- | -- | --
+id | int | User ID | PK
+username | string | Username | unique
+password | string | Password |  
 
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+Attribute | Type | Description | Relations
+-- | -- | -- | --
+id | int | Character ID | PK
+user_id | int | Owner user | FK → User.id
+name | string | Name |  
+level | int | Level |  
+hp | int | Health |  
+damage | int | Damage |  
+
+
 
 ---
 
