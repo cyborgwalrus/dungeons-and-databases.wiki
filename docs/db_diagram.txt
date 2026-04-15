@@ -1,0 +1,47 @@
+Table User {
+  id int [pk, increment]
+  username varchar [not null, unique]
+  password varchar [not null]
+}
+
+Table Character {
+  id int [pk, increment]
+  user_id int [not null, ref: > User.id]
+  name varchar [not null]
+  level int [not null, default: 1]
+  health int [not null, default: 100]
+  damage int [not null, default: 10]
+}
+
+Table ItemType {
+  id int [pk, increment]
+  name varchar [not null]
+  description varchar [not null]
+  bonus_health int [not null]
+  bonus_attack int [not null]
+}
+
+Table Item {
+  id int [pk, increment]
+  item_type_id int [not null, ref: > ItemType.id]
+  owner_id int [ref: > Character.id]
+  level int [not null, default: 1]
+  is_equipped boolean [not null, default: false]
+  is_loot boolean [not null, default: false]
+}
+
+Table EnemyType {
+  id int [pk, increment]
+  name varchar [not null]
+  description varchar
+  base_health int [not null]
+  base_damage int [not null]
+}
+
+Table Encounter {
+  id int [pk, increment]
+  character_id int [not null, ref: > Character.id]
+  enemy_type_id int [not null, ref: > EnemyType.id]
+  enemy_health int [not null]
+  enemy_damage int [not null]
+}
