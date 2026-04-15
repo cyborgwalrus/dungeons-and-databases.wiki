@@ -89,6 +89,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
 ---
+<img width="913" height="63" alt="image" src="https://github.com/user-attachments/assets/3cfa5d6a-5fdf-49ac-b00b-57d0fe6f0833" />
+
 
 ## Database implementation
 <details>
