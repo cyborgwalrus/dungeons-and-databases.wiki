@@ -77,9 +77,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
-|**User** |
-|**ID**|**Username**|**Password**|**Relations**
+:pencil2:
+|**User** |**ID**|**Username**|**Password**|**Relations**
 |:------: |:-------:|:--------------:|:-------------:|:-----------------:
 ||Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 ||||||| 
