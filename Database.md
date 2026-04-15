@@ -79,7 +79,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2:
 |**Table Name** |**Column 1**|**Column 2**|**Column 3**|**Column 4**
-|:------: |:-------:|:-------:||:-------:||:-------:||:-------:||:-------:||:-------:|
+|:------: |:-------:|:-------:||:-------:||:-------:|
 |User|ID|Username, not nullable|Password, not nullable|Relations to Character|
 |Character|ID|User_ID|Name|level|health|damage| 
 ||||||| 
