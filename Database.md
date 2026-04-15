@@ -1,79 +1,55 @@
-# Important information for Deadline 2
+# Database 
+
+## Overview
+This section is a summary of relational database structure for the game application. The database consists of following entities: User, Character, Inventory, Item, ItemType, EnemyType and Encounter. 
+
+The relationships between tables were defined using primary and foreign keys ensuring data consistency and clear connections between entities. The structure was designed to be simple and flexible supporting item management and combat encounters
+
+The database was populated with example data such as character items and enemy encounters to demonstrate that the system works correctly in practice.
+
+<img width="1128" height="636" alt="image" src="https://github.com/user-attachments/assets/e2d7d4e2-993c-43fb-886f-b8ed11778b8d" />
+
+### User
+The User table represents a player account. Each user has a unique username and password and can own multiple characters.
+
+### Character
+The Character table represents a playable character. Each character belongs to a user and contains basic attributes such as level, health, and damage.
+
+### Inventory
+The Inventory table stores the items owned by a character. Each character has exactly one inventory.
+
+### ItemType
+The ItemType table defines item templates, such as weapons or armor, including their stats like bonus health and bonus attack. These can be later used in slot restrictions or adding to character stats.
+
+### EnemyType
+This table consists the stats of the enemy like health, damage and descriptions. 
+
+### Encounter
+The Encounter table consists different kind of enemys like skeletons, goblins and even dragons. 
 
 
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 2** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
-
----
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
-</summary>
-
-<bloquote>
-In this section students must design and implement the database structure (mainly the data model).
-
-In this section you must implement:
-<ul>
-<li>The database table structure.</li>
-<li>The data models (ORM)</li>
-<li>Data models access methods (if needed)</li>
-<li>Populating the database using the models you have created</li>
-<ul>
-</bloquote>
-<strong>In this section you should aim for a high quality small implementation instead of implementing a lot of features containing bugs and lack of proper documentation.</strong>
-<h3>SECTION GOALS:</h3>
-<ol>
-<li>Understand database basics</li>
-<li>Understand how to use ORM to create database schema and populate a database</li>
-<li>Setup and configure database</li>
-<li>Implement database backend</li>
-</ol>
-</details>
-
----
-
-<details>
-<summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 5 points)</strong>
-</summary>
-
-<bloquote>
-You can get a maximum of 5 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
-
-</details>
-
----
 
 # Database design and implementation
 
 ## Database design
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-Describe your database. The documentation must include:
-<ul>
-<li>A name and a short description of each database model. Describe in one or two sentences what the model represents.</li>
-<li>An enumeration of the attributes (columns) of each model. Each attribute must include:
-	<ul>
-		<li>Its type and restrictions (values that can take)</li>
-		<li>A short description of the attribute whenever the name is not explicit enough. E.g. If you are describing the users of a "forum", it is not necessary to explain the attributes "name", "surname" or "address" </li>because their meanings are obvious.
-		<li>Characteristics of this attribute (e.g. if it is unique, if it contains default values)</li>
-	</ul>
-</li>
-<li>Connection with other models (primary keys and foreign keys)</li>
-<li>Other keys</li>
-</ul>
-You can use the table skeleton provided below
+### User
+The User table represents a player account. Each user has a unique username and password and can own multiple characters.
 
-For this section you can use a visual tool to generate a diagram. Be sure that the digram contains all the information provided in the models. Some tools you can use include: <a href="https://www.dbdesigner.net/">https://dbdesigner.net/</a>, <a href="https://www.lucidchart.com/pages/tour/ER_diagram_tool">https://www.lucidchart.com/pages/tour/ER_diagram_tool</a>, <a href="https://dbdiffo.com/">https://dbdiffo.com/</a>
+### Character
+The Character table represents a playable character. Each character belongs to a user and contains basic attributes such as level, health, and damage.
 
-</bloquote>
+### Inventory
+The Inventory table stores the items owned by a character. Each character has exactly one inventory.
 
-</details>
+### ItemType
+The ItemType table defines item templates, such as weapons or armor, including their stats like bonus health and bonus attack. These can be later used in slot restrictions or adding to character stats.
+
+### EnemyType
+This table consists the stats of the enemy like health, damage and descriptions. 
+
+### Encounter
+The Encounter table consists different kind of enemys like skeletons, goblins and even dragons. 
 
 ---
 
