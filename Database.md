@@ -78,13 +78,20 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ---
 
 :pencil2:
-|**Table Name** |**Column 1**|**Column 2**|**Column 3**|**Column 4**
-|:------: |:-------:|:-------:||:-------:||:-------:|
-|User|ID|Username, not nullable|Password, not nullable|Relations to Character|
-|Character|ID|User_ID|Name|level|health|damage| 
-||||||| 
-||||||| 
-||||||| 
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+User | ID | Username | Password | Relations
+-- | -- | -- | -- | --
+Name of the attribute | Attribute type | Values that the type can take | Description of the attribute | Uniqueness, default, keys and foreign keys
+id | int | Positive integer | Userin yksilöllinen tunniste | Primary key, auto increment
+username | varchar | Text | Käyttäjän käyttäjänimi | Not null, unique
+password | varchar | Text | Käyttäjän salasana | Not null
+relations | - | - | User voi omistaa useita hahmoja | Character.user_id → User.id
+
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
