@@ -13,18 +13,28 @@ Table Character {
   damage int [not null, default: 10]
 }
 
+enum ItemType.slot {
+  weapon
+  shield
+  helmet
+  armor
+  ring
+  necklace
+}
+
 Table ItemType {
   id int [pk, increment]
   name varchar [not null]
   description varchar [not null]
+  slot ItemType.slot [not null]
   bonus_health int [not null]
   bonus_attack int [not null]
 }
 
 Table Item {
   id int [pk, increment]
-  item_type_id int [not null, ref: > ItemType.id]
   owner_id int [ref: > Character.id]
+  item_type_id int [not null, ref: > ItemType.id]
   level int [not null, default: 1]
   is_equipped boolean [not null, default: false]
   is_loot boolean [not null, default: false]

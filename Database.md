@@ -61,6 +61,7 @@ id | int | Item type ID | PK
 level | int | Item level | 
 name | string | Item name |  
 description | string | Description |  
+slot | enum | What slot the item will be equipped into |
 bonus_health | int | health bonus |  
 bonus_attack | int | Attack bonus |  
 
