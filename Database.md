@@ -4,7 +4,7 @@
 
 The game backend's database consists of following entities: User, Character, Item, ItemType, EnemyType and Encounter.
 
-The relationships between tables were defined using foreign keys in the database schema, and will be extended with SQLModel relationships to populate lists in JSON objects.
+The relationships between tables were defined using foreign keys in the database schema, and are extended with SQLAlchemy relationships to populate related objects in JSON responses.
 
 # Database design and implementation
 
@@ -22,8 +22,8 @@ The Character table represents a playable character. Each character belongs to a
 
 ### ItemType
 
-The ItemType table defines item templates, such as weapons or armor, including their stats like bonus health and bonus attack.
-When they player receives loot in a dungeon, an ItemType template will instantiated into an Item object.
+The ItemType table defines item templates, such as weapons or armor, including their stats like base health bonus and base damage bonus.
+When the player receives loot in a dungeon, an ItemType template is instantiated into an Item object.
 
 ### Item
 
@@ -49,8 +49,8 @@ password | string | Password |  
 Character | Type | Description | Relations
 -- | -- | -- | --
 id | int | Character ID | PK
-user_id | int | Owning User's id FK | User.id
-name | string | Name | unique
+user_id | int | Owning User's id | FK User.id
+name | string | Name |  
 level | int | Level |  
 health | int | Health |  
 damage | int | Damage |  
@@ -58,16 +58,19 @@ damage | int | Damage |  
 ItemType | Type | Description | Relations
 -- | -- | -- | --
 id | int | Item type ID | PK
-level | int | Item level | 
 name | string | Item name |  
 description | string | Description |  
-slot | enum | What slot the item will be equipped into |
-bonus_health | int | health bonus |  
-bonus_attack | int | Attack bonus |  
+slot | enum | Equipment slot. One of `weapon`, `shield`, `armor`, `helmet`, `ring`, `necklace` | 
+base_health_bonus | int | Base health bonus |  
+base_damage_bonus | int | Base damage bonus |  
 
 Item | Type | Description | Relations
 -- | -- | -- | --
 id | int | Item ID | PK
+name | string | Item name |  
+level | int | Item level |  
+health_bonus | int | Health bonus |  
+damage_bonus | int | Damage bonus |  
 item_type_id | int | Item type |  ItemType.id
 owner_id | int | FK of owning Character| Character.id
 is_equipped | boolean | Equipped state |  
@@ -76,8 +79,8 @@ is_loot | boolean | Loot state |  
 Encounter | Type | Description | Relations
 -- | -- | -- | --
 id | int | Encounter ID | PK
-character_id | int | Player character FK | Character.id
-enemy_type_id | int | Enemy type FK | EnemyType.id
+character_id | int | Player character | FK Character.id
+enemy_type_id | int | Enemy type | FK EnemyType.id
 enemy_health | int | Current enemy health |  
 enemy_damage | int | Current enemy damage |  
 

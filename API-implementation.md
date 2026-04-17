@@ -52,12 +52,13 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 
-:pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
-
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+| Resource name|Resource url|Resource description|Supported Methods| Implemented |
+|:-----------: |:----------:|:------------------:|:---------------:|:-----------:|
+|Login|`/login/signup`,<br>`/login/signin`|For creating user accounts and getting API tokens|`POST`| |
+|User|`/users/`,<br>`/users/<int:user_id>`|For interacting with user accounts|`GET`,`PUT`,`DELETE`| |
+|Character|`/characters/`,<br>`/characters/<int:character_id>`|For interacting player characters|`POST`,`GET`,`DELETE` | |
+|Inventory|`/characters/<int:character_id>/inventory/`,<br>`/characters/<int:character_id/inventory/<int:item_id>`|For interacting with character inventory and items in it|`POST`,`GET`,`PUT`,`DELETE` | |
+|Encounter|`/encounters/`,<br>`/encounters/<int:encounter_id>`|For interacting with dungeon encounters|`POST`,`GET`,`DELETE` | |
 
 ---
 
