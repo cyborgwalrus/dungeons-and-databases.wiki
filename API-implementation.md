@@ -52,13 +52,16 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 
-| Resource name|Resource url|Resource description|Supported Methods| Implemented |
-|:-----------: |:----------:|:------------------:|:---------------:|:-----------:|
-|Login|`/login/signup`,<br>`/login/signin`|For creating user accounts and getting API tokens|`POST`| |
-|User|`/users/`,<br>`/users/<int:user_id>`|For interacting with user accounts|`GET`,`PUT`,`DELETE`| |
-|Character|`/characters/`,<br>`/characters/<int:character_id>`|For interacting player characters|`POST`,`GET`,`DELETE` | |
-|Inventory|`/characters/<int:character_id>/inventory/`,<br>`/characters/<int:character_id/inventory/<int:item_id>`|For interacting with character inventory and items in it|`POST`,`GET`,`PUT`,`DELETE` | |
-|Encounter|`/encounters/`,<br>`/encounters/<int:encounter_id>`|For interacting with dungeon encounters|`POST`,`GET`,`DELETE` | |
+| Resource name  | Resource url                                                                                                                                                  | Resource description                                     | Supported Methods              | Implemented |
+| :------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------- | :----------------------------- | :---------: |
+| Authentication | `/login/signup`<br>`/login/signin`<br>`/login/signout`<br>`/login/me`                                                                                         | Authentication endpoints for Flask-Login                 | `POST`, `GET`                  |     Yes     |
+|     Users      | `/users/`<br>`/users/<int:user_id>`                                                                                                                           | User account management                                  | `GET`, `PUT`, `DELETE`         |     Yes     |
+|   Characters   | `/characters/`<br>`/characters/<int:character_id>`                                                                                                            | Character management                                     | `GET`, `POST`, `DELETE`        |     Yes     |
+|     Player     | `/player`<br>`/player/full`<br>`/player/level-up`<br>`/health`                                                                                                | Alias for managing the currently active player character | `GET`, `PUT`, `POST`           |     Yes     |
+|   Inventory    | `/characters/<int:character_id>/inventory/`<br>`/characters/<int:character_id>/inventory/equipped`<br>`/characters/<int:character_id>/inventory/items`        | Character inventory operations                           | `GET`, `POST`, `PUT`, `DELETE` |     Yes     |
+|      Item      | `/characters/<int:character_id>/inventory/<int:item_id>`                                                                                                      | Individual inventory item operations                     | `GET`, `POST`, `PUT`, `DELETE` |     Yes     |
+|     Forge      | `/forge/reforge_all/<int:character_id>`                                                                                                                       | Reforge eligible items in a character inventory          | `POST`                         |     Yes     |
+|    Dungeon     | `/dungeon/encounters/`<br>`/dungeon/encounters/<int:encounter_id>`<br>`/dungeon/encounters/<int:character_id>/current`<br>`/dungeon/attack`<br>`/dungeon/run` | Dungeon encounter and combat operations                  | `GET`, `POST`, `DELETE`        |     Yes     |
 
 ---
 

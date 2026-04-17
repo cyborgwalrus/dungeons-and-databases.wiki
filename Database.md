@@ -22,8 +22,8 @@ The Character table represents a playable character. Each character belongs to a
 
 ### ItemType
 
-The ItemType table defines item templates, such as weapons or armor, including their stats like base health bonus and base damage bonus.
-When the player receives loot in a dungeon, an ItemType template is instantiated into an Item object.
+The ItemType table defines item templates that store static item attributes.
+When the player receives loot in a dungeon, an ItemType template is instantiated into an Item object with additional dynamic fields.
 
 ### Item
 
