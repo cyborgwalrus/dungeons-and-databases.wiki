@@ -2,109 +2,122 @@
 
 ## Overview
 
-The game backend's database consists of following entities: User, Character, Item, ItemType, EnemyType and Encounter.
+The game backend's database consists of following entities: User, UserInventory, Character, Item, CharacterEquipment, Encounter and Combat.
 
 The relationships between tables were defined using foreign keys in the database schema, and are extended with SQLAlchemy relationships to populate related objects in JSON responses.
 
-# Database design and implementation
-
-![alt text](docs/database-schema.png)
-
-## Database design
+## Schema Details
 
 ### User
 
-The User table represents a player account. Each user has a unique username, a password and can own multiple characters. Username and password will be used to login and obtain an API token for authenticating with the APIs endpoints.
-
-### Character
-
-The Character table represents a playable character. Each character belongs to a user and contains basic attributes such as level, health, and damage. Each character has an inventory, a list of Items the character has looted from the dungeon. One item of each type can be equipped to increase the character's stats.
-
-### ItemType
-
-The ItemType table defines item templates that store static item attributes.
-When the player receives loot in a dungeon, an ItemType template is instantiated into an Item object with additional dynamic fields.
-
-### Item
-
-A table of items that players have looted from the dungeon. Each Item is connected to one ItemType template and one Character that owns the item. The player can combine multiple items together to create a new item with a high level attribute that will be used in damage calculations. When a character equips and item, its is_equipped flag is set to true, applying its bonus stats to the character. When an item is dropped in the dungeon, it starts with its is_loot flag set to true. If the player is defeated during a dungeon run, all items marked with is_loot are deleted from their inventory.
-
-### Encounter
-
-When the player enters a dungeon, an Encounter entry is created and connected to the player character using a foreign key. An EnemyType is chosen at random to face the player character, and the EnemyType entry's base_health and base_damage values are scaled to player level and stored in the Encounter's enemy_health and enemy_damage fields.
-
-### EnemyType
-
-A table holding monster templates. Each EnemyType entry has an id, name, description, base_health and base_damage.
-
----
+The User table represents a player account. Each user has a unique username and password used for authentication. Each user can own multiple characters and one shared inventory.
 
 User | Type | Description | Relations
 -- | -- | -- | --
 id | int | User ID | PK
 username | string | Username | unique
-password | string | Password |  
+password | string | Password | -
 
+### UserInventory
+
+Each user owns exactly one inventory. This inventory stores unequipped items that can be shared across all of the user's characters.
+
+UserInventory | Type | Description | Relations
+-- | -- | -- | --
+id | int | Inventory ID | PK
+user_id | int | Owning user | FK User.id (unique)
+items | relationship | Items in this inventory | Item.inventory_id -> UserInventory.id
+
+### Character
+
+The Character table represents a playable character. Each character belongs to a user and contains basic attributes such as level, health, damage and experience.
 
 Character | Type | Description | Relations
 -- | -- | -- | --
 id | int | Character ID | PK
 user_id | int | Owning User's id | FK User.id
-name | string | Name |  
-level | int | Level |  
-health | int | Health |  
-damage | int | Damage |  
+name | string | Character name | -
+level | int | Level | -
+experience | int | Experience | -
+health | int | Health | -
+damage | int | Damage | -
 
-ItemType | Type | Description | Relations
--- | -- | -- | --
-id | int | Item type ID | PK
-name | string | Item name |  
-description | string | Description |  
-slot | enum | Equipment slot. One of `weapon`, `shield`, `armor`, `helmet`, `ring`, `necklace` | 
-base_health_bonus | int | Base health bonus |  
-base_damage_bonus | int | Base damage bonus |  
+### Item
+
+Each Item row represents an actual item instance owned by a player. Items are created from templates and include an item level that scales the base health and damage from the template. When a character is defeated during a dungeon run, all items marked with is_loot are deleted.
 
 Item | Type | Description | Relations
 -- | -- | -- | --
 id | int | Item ID | PK
-name | string | Item name |  
-level | int | Item level |  
-health_bonus | int | Health bonus |  
-damage_bonus | int | Damage bonus |  
-item_type_id | int | Item type |  ItemType.id
-owner_id | int | FK of owning Character| Character.id
-is_equipped | boolean | Equipped state |  
-is_loot | boolean | Loot state |  
+name | string | Item name | -
+level | int | Item level | -
+health | int | Health bonus | -
+damage | int | Damage bonus | -
+item_type_id | string | Template slug | -
+inventory_id | int | Owning user's inventory | FK UserInventory.id
+is_loot | boolean | Loot state | -
+
+### CharacterEquipment
+
+CharacterEquipment links an item to a character's equipment slot. Each character can equip one item per slot.
+
+CharacterEquipment | Type | Description | Relations
+-- | -- | -- | --
+id | int | Equipment row ID | PK
+character_id | int | Equipped character | FK Character.id
+item_id | int | Equipped item | FK Item.id (unique)
+slot | enum | Equipment slot | validated against the template data
+
+### Encounter
+
+An Encounter represents an active dungeon combat scenario. When a player enters the dungeon, an Encounter is created and linked to the character. An enemy template is randomly selected and its stats are scaled to the current enemy level.
 
 Encounter | Type | Description | Relations
 -- | -- | -- | --
 id | int | Encounter ID | PK
+character_id | int | Player character | FK Character.id (unique)
+enemy_template_id | string | Enemy template slug | -
+enemy_name | string | Enemy name | -
+enemy_description | string | Enemy description | -
+enemy_base_health | int | Base health | -
+enemy_base_damage | int | Base damage | -
+enemy_level | int | Enemy level | -
+
+### Combat
+
+Combat represents the mutable turn state for an encounter. A combat row is created together with the encounter and stores the character's live health plus the enemy's current health and attack values.
+
+Combat | Type | Description | Relations
+-- | -- | -- | --
+id | int | Combat ID | PK
+encounter_id | int | Parent encounter | FK Encounter.id (unique)
 character_id | int | Player character | FK Character.id
-enemy_type_id | int | Enemy type | FK EnemyType.id
-enemy_health | int | Current enemy health |  
-enemy_damage | int | Current enemy damage |  
+character_health | int | Character health | -
+enemy_current_health | int | Enemy health | -
+enemy_max_health | int | Enemy max health | -
+enemy_damage | int | Enemy damage | -
+
+### EnemyType
+
+The EnemyType table holds monster templates. Each EnemyType entry has an id, name, description, base_health and base_damage.
 
 EnemyType | Type | Description | Relations
 -- | -- | -- | --
 id | int | Enemy type ID | PK
-name | string | Name |  
-description | string | Description |  
-base_health | int | Base health |  
-base_damage | int | Base damage |  
+name | string | Name | -
+description | string | Description | -
+base_health | int | Base health | -
+base_damage | int | Base damage | -
 
----
+## Use of AI
 
-# Use of AI
-
----
 ChatGPT 5.3 was used to help with dbdiagram.io code. Database table was based on the gameplay prototype from the previous section and additional ideas from Google Gemini fast.
 
----
+## Resources Allocation
 
-# Resources allocation 
 |**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-| Prototype | Hla | 4h |
-| Prototype | Matias | 4h |
-| Database documentation | Hla | 4h | 
-| Database documentation | Matias | 2h | 
+|:------:|:----------:|:----------------:|
+| Prototype | Hla | 6h |
+| Prototype | Matias | 10h |
+| Database documentation | Hla | 6h |
+| Database documentation | Matias | 4h |
