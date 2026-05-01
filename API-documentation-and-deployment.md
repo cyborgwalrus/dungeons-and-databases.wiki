@@ -93,7 +93,7 @@ Render cloud doesn't support Docker Compose, so the deployment is confdigured us
 
 ---
 
-# Use of AI
+## Use of AI
 
 The openAPI specification was generated from the backend codebase using a GPT-5.4 mini agent, and updated by any subsequent agents making changes to the API.
 
@@ -102,7 +102,8 @@ The initial Dockerfiles, Docker Compose files, Render blueprint and GitHub Actio
 The initial README files were written by hand, and then kept up to date by the GPT-5.4 mini agents making changes to the codebase.
 
 
-# Resources allocation
+## Resources allocation
+
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |readmes|Matias|4h| 
