@@ -26,6 +26,16 @@ Render cloud doesn't support Docker Compose, so the deployment is confdigured us
 
 ---
 
+### Monitoring and admin tools
+
+The Render cloud deployment and local Docker compose deployments include the following monitoring and admin tools:
+
+- **Flask Monitoring Dashboard**: Flask plugin that provides performance metrics and monitoring for the API, available at `/dashboard` endpoint of the backend.
+
+- **Adminer**: Adminer dashboard for database management, available for local deployments at `/admin/adminer` endpoint of the frontend, and <https://dnd-adminer-aodm.onrender.com/> in the Render cloud. Adminer is a pre-built Docker container routed to the frontend using frontend container's Nginx proxy.
+
+---
+
 ### Tools description
 
 #### Flask backend
@@ -36,7 +46,7 @@ Render cloud doesn't support Docker Compose, so the deployment is confdigured us
 - **SQLAlchemy** and **SQLModel** are used for database interactions and object-relational mapping (ORM). SQLModel is also used for validating request and response JSON data
 - **Gunicorn** is used as a  multi-threaded WSGI server to run the Flask application
 - **Flask-Caching** is used to implement caching in the backend, backed by the Redis Docker container
-- **Flask-Dashboard** extension is used to for monitoring the backend API, providing a dashboard with metrics and health checks
+- **Flask-MonitoringDashboard** extension is used to for monitoring the backend API, providing a dashboard with metrics and health checks
 - Alternatives: FastAPI, Django
 
 #### HTML and JavaScript frontend
@@ -107,6 +117,7 @@ The initial README files were written by hand, and then kept up to date by the G
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |readmes|Matias|4h| 
+|wiki|Matias|3h| 
 |OpeAPI spec and Swagger UI|Matias|3h| 
 |Deployment|Matias|20h| 
 |Deployment|Hla|10h| 

@@ -96,44 +96,8 @@ Authenticated requests must send `Authorization: Bearer <token>`. The `/login/me
 
 ## Admin Tools
 
-* `/admin/dashboard` - Flask Monitoring Dashboard. Flask plugin that provides performance metrics and monitoring for the API.
-* `/admin/adminer` - Adminer dashboard for database management. Pre-built Docker container routed to the frontend using frontend container's Nginx proxy.
-
----
-
-## Basic implementation
-<details>
-<summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
-
-<bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>The source code for the RESTful API&nbsp;</li>
-	<li>The external libraries that you have used</li>
-	<li>We recommend to include a set of scripts to setup and run your server </li>
-	<li>A database file or the necessary files and scripts to automatically populate your database.</li>
-	<li>A <a href="documents/README.md">README.md</a> file containing:
-		<ul>
-			<li>Dependencies (external libraries)</li>
-			<li>How to setup the framework.</li>
-			<li>How to populate and setup the database.</li>
-			<li>How to setup (e.g. modifying any configuration files) and run your RESTful API.</li>
-			<li>The URL to access your API (usually <em>nameofapplication/api/version/</em>)=&gt; the path to your application. We mean the entry point, the main endpoint of your API.</li>
-		</ul>
-	</li>
-</ol>
-<em>Do not forget to include in the <a href="doc/README.md">README.md</a> file which is the path to access to your application remotely.</em>
-
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
-&nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated with the help of AI. Always provide a link to the original source. This includes links to the course material.</strong>
-</bloquote>
-
-</details>
-
----
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+* `/dashboard` - Flask Monitoring Dashboard. Flask plugin that provides performance metrics and monitoring for the API.
+* `admin/adminer` - Adminer dashboard for database management. Pre-built Docker container routed to the frontend using frontend container's Nginx proxy.
 
 ---
 
@@ -281,3 +245,4 @@ To compensate for use of AI agents, we set high goals for our project, trying to
 |API implementation|Hla|20 hours| 
 |Testing|Matias|10 hours| 
 |Testing|Hla|30 hours| 
+|wiki|Matias|3h| 

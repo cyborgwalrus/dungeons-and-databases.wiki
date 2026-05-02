@@ -116,3 +116,4 @@ GPT-5 mini agents were used to create gameplay prototype of the game composed of
 |Prototype|Matias|8h|
 |Prototype|Laki|8h|
 |API description|Matias|4h|
+|wiki|Matias|2h| 

@@ -44,212 +44,90 @@ You can get a maximum of 25 points after completing this section. You can check 
 
 
 ## Client application description
+
 ### Overview
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-You must provide a description of the application. You must clarify which are the goals of the application and why a user would like to use this application. <strong>You must also state what is the functionality provided by the RESTful API used by this application.</strong>
+The client application is a HTML/JavaScript web application that consumes the RESTful API to provide a graphical user interface for the game. The client has screens for login, character selection, home and combat, with the corresponding functionalities for each screen. The client is designed avoid page reloads within a screen, instead using JavaScript to update the UI and make API calls to the backend.
 
+The client is built using static files served by an Nginx proxy inside the frontend Docker container.
 
-</bloquote>
+The backend supports hypermedia links in the API responses, but the functionality was added late in development and the client was not updated to use it. Instead, the client relies on hardcoded API endpoints and screen state transitions, which is reflected in the hypermedia state diagram above. 
 
-</details>
-
----
-:pencil2: *Write here your application description*
+The client was designed iteratively during development using GPT-5.4 mini agents, with the UI evolving with changing gameplay requirements and API changes.
 
 ---
 
 ### Functional requirements
 
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
+#### Registration, login and authentication in the login screen
 
-<bloquote>
-Provide a use case diagram of your application. For each case, specify which is the API resource/s that cover the given functionality
+Provided by `POST /api/login/[signup,signin,signout]` resources, with additional `GET /api/login/me/` for getting the currently authenticated user and selected character. `POST /api/login/signin/` returns a JWT token that must be included in the `Authorization` header.
 
-</bloquote>
+#### Character management in the character select screen
 
-</details>
+Getting a list of an user's characters, creating a new character and deleting an existing character are provided by `[GET,POST,DELETE] /api/users/<user:user>/characters` resource. (Deleting a character has no UI at the moment).
 
----
+#### Inventory and equipment management in the home screen
 
+Getting and deleting the inventory  of a character is provided by `[GET, DELETE] /api/characters/<character:character>/inventory`. In the UI, individual items can be deleted by dragging and dropping them into the sell area (triggering a `DELETE /api/items/<item:item>`), and the whole inventory by the "Sell all" button.
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+Getting the equipment of a character is provided by `GET /api/characters/<character:character>/equipment`.
 
----
+Equipping and unequipping an item is provided by `[POST, DELETE] /api/characters/<character:character>/equipment/<item:item>`. In the UI, items can be equipped and unequipped by double-clicking or dragging and dropping them between the inventory and equipment areas.
 
+#### Combat in the combat screen
+
+Creating a new combat for the active user is provided by `POST /api/combats`. In the UI, combat is started by clicking the "Enter Dungeon" button in the home screen.
+
+Getting the state of the current combat is provided by `GET /api/characters/<character:character>/combat`. Combat actions during a combat are provided by `GET /api/combats/<combat:combat>/[attack,run]` and between combats by `GET /api/combats/<combat:combat>/[next_combat,go_home]`. In the UI, combat actions are performed by clicking the corresponding buttons in the combat screen, with the available actions depending on the combat state.
 
 ## Client design
+
 ### GUI layout
 
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
+The frontend GUI was not sketched before the implementation, instead it was designed iteratively during the implementation, evolving with changing gameplay requirements. The final screens of the client are shown in the screenshots below.
 
-<bloquote>
-Draw a diagram of the client layout. Students can use any software they want to do the sketching. For more professional-like design, students can use any wireframing tool available in Internet. Some of them can be found from <a href="https://zapier.com/blog/best-wireframe-tools/">https://zapier.com/blog/best-wireframe-tools/</a>. <a href="http://pencil.evolus.vn/Default.html">Pencil </a>is free, open source and easy to use. Other options are Visio and Balsamiq (you need a license). You can also create the UI using a paper and a pencil and scan the resulting drawing.
-</bloquote>
+#### Login screen
 
-</details>
+![alt text](docs/login-screen.png)
 
----
+#### Character selection screen
 
-:pencil2: *Add your diagrams here*
+![alt text](docs/character-select-screen.png)
+
+#### Home screen
+
+![alt text](docs/home-screen.png)
+
+#### Combat screen
+
+![alt text](docs/combat-screen.png)
 
 ---
 
 ### Screen workflow
 
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
+![alt text](docs/hypermedia-state.png)
 
-<bloquote>
-Draw the screen workflow of your client (show the possible screens that you can access from one specific screen, that is a hierarchy of screens)
-
-</bloquote>
-
-</details>
+UI state transitions are included in the hypermedia state diagram above.
 
 ---
 
-:pencil2: *Add your diagrams here*
+## Auxiliary Service
 
-## Client implementation
-
-<details>
-<summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
-
-<bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>The source code for the client application.&nbsp;</li>
-	<li>External libraries. You can also report them in the <a href="doc/README.md">README.md</a> if the libraries are very big or need to be installed.</li>
-	<li>The code for testing the application (if it exists).</li>
-	<li>We recommend to include a set of scripts to run your application and tests (if they exist).</li>
-	<li>A <a href="doc/README.md">README.md</a> file containing:
-		<ul>
-			<li>Dependencies (external libraries)</li>
-			<li>How to setup/install the client</li>
-			<li>How to configure and run the client</li>
-			<li>How to run the different tests of your client (if you have implemented unit testing)</li>
-		</ul>
-	</li>
-</ol>
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). Check Exercise 4 for examples on how to document the code.
-<strong> addition, should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated by AI.</strong>
-</bloquote>
-
-</details>
+Auxiliary service was not implemented for this project.
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+## Use of AI
+
+Due to our team's limited experience with frontend development, GPT-5.4 mini agents were used to build client by building on the existing client prototype.
 
 ---
 
-
-# Auxiliary Service
-
-## Service description
-### Overview
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
-
-<bloquote>
-You must provide a description of the service. You must clarify which are the goals of the service and how it interacts with your API (and possibly the client). The service can be autonomous entity that does some automated work on the API (data cleaning, calculating composites etc.), or it can be commanded from the client interface to perform heavier tasks that would clog the API server itself (statistics generation, recommendation algorithms etc.). 
-
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Write your description here*
-
----
-
-### Functional requirements
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
-
-<bloquote>
-Provide a diagram that shows how the service communicates with other parts in the ecosystem.
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Put your diagram here*
-
----
-## Auxiliary service implementation
-
-<details>
-<summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
-
-<bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>The source code for the auxiliary service.&nbsp;</li>
-	<li>External libraries. You can also report them in the <a href="doc/README.md">README.md</a> if the libraries are very big or need to be installed.</li>
-	<li>The code for testing the service (if it exists).</li>
-	<li>We recommend to include a set of scripts to run your service and tests (if they exist).</li>
-	<li>A <a href="doc/README.md">README.md</a> file containing:
-		<ul>
-			<li>Dependencies (external libraries)</li>
-			<li>How to setup/install the service</li>
-			<li>How to configure and run the service</li>
-			<li>How to run the different tests of your service (if you have implemented unit testing)</li>
-		</ul>
-	</li>
-</ol>
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). Check Exercise 4 for examples on how to document the code.
-<strong> Should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources or generated by AI.</strong>
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Do not need to write anything here. Implement your service*
-
----
-
-
-# Use of AI
-
----
-
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
-
----
-
-# Resources allocation
+## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|wiki|Matias|2h| 
+|implementation|Matias |20h| 
+|implementation|Hla|20h|
