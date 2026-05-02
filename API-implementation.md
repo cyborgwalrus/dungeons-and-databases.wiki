@@ -1,39 +1,3 @@
-# Important information for Deadline 3
-
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 3** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
-
----
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
-</summary>
-
-<bloquote>
-In this section you must implement a RESTful API. <strong>The minimum requirements are summarized in the&nbsp;<a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum Requirements</a>&nbsp;section of the Project Work Assignment. If you do not meet the minimum requirements this section WILL NOT be evaluated. Please, remember that the API should be use a Resource Oriented Architecture</strong>
-<h3>CHAPTER GOALS</h3>
-<ul>
-<li>Implement a RESTful API</li>
-<li>Write tests for the API</li>
-</ul>
-</bloquote>
-
-</details>
-
----
-<details>
-<summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 21 points)</strong>
-</summary>
-
-<bloquote>
-You can get a maximum of 21 points after completing this section. More detailed evaluation is provided in the evaluation sheet in Lovelace.
-</bloquote>
-
-</details>
-
----
-
 # RESTful API implementation
 
 ## List of implemented resources
@@ -148,16 +112,6 @@ Allowed state transitions are controlled by a state machine, stored in in a data
 ---
 
 ## Extras
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Details on extra features</strong>
-</summary>
-<bloquote>
-This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each. Please, note that you need to **document here** those aspects if you want to be graded. Is not enough to include them in the code. 
-</bloquote>
-
-</details>
 
 ### URL Converters
 
