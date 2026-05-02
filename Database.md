@@ -117,7 +117,7 @@ ChatGPT 5.3 was used to help with dbdiagram.io code. Database table was based on
 
 |**Task** | **Student**|**Estimated time**|
 |:------:|:----------:|:----------------:|
-| Prototype | Hla | 6h |
-| Prototype | Matias | 10h |
-| Database documentation | Hla | 6h |
-| Database documentation | Matias | 4h |
+| Prototype | Hla | 5h |
+| Prototype | Matias | 5h |
+| Database documentation | Hla | 3h |
+| Database documentation | Matias | 2h |

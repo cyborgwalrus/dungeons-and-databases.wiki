@@ -194,9 +194,9 @@ To compensate for use of AI agents, we set high goals for our project, trying to
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-| API design | Matias | 10 hours |
-|API implementation|Matias|40 hours| 
+| API design | Matias | 5 hours |
+|API implementation|Matias|20 hours| 
 |API implementation|Hla|20 hours| 
-|Testing|Matias|10 hours| 
-|Testing|Hla|30 hours| 
-|wiki|Matias|3h| 
+|Testing|Matias|5 hours| 
+|Testing|Hla|10 hours| 
+|wiki|Matias|2h| 
