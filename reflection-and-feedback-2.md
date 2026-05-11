@@ -1,137 +1,44 @@
-# Important information for final deadline
-
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by final deadline** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
-
-**Each student should complete one different reflection section**
-
----
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
-</summary>
-
-<bloquote>
-In this section we would like that you reflect about the work you have done during the course.
-<h3>SECTION GOALS:</h3>
-<ul>
-	<li>Reflect about own learning</li>
-	<li>Feedback on course instruction</li>
-</ul>
-Reflection is individual, so each student must fill his/her own reflection section. 
-
-</bloquote>
-
-</details>
-
-
----
-
-<details>
-<summary>
-:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Chapter evaluation (max 5 points)</strong>
-</summary>
-
-<bloquote>
-You can get a maximum of 5 points after completing the Analysis and Reflection section. More information in Lovelace return box for Final deadline.
-</bloquote>
-
-</details>
-
----
-
 # Analysis and reflection
 
 ## Student name
----
-
-
-
-:pencil2: *Write the name of the student that wrote this section*
+Hla Poe
 
 ---
 ## Future Work
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
-
-<bloquote>
-Explain how you would improve your RESTful API and your client application. Try to develop the ideas, and explain why each improvement is needed
-
-</bloquote>
-
-</details>
-
----
 
 
+I wasn't one designing the architecture but I think we managed to minimize the RESTful API from the initial design suggested by AI. For example we have fewer database models maximizing the current API endpoints. API also uses the cacheability which improves performance because less calls to API.
 
-:pencil2: *Write here your text*
+Hypermedia links are also implemented which acts as a navigation system. In my understanding it improves flexibility of the system since API doesn't have to know the structure of the system. It can follow the links provided.
+
+One thing that needs improvement is the communication between frontend and backend container. The deployment is done on Render, which doesn't allow internal communication in free tier. We had to make external communication configuration between backend and frontend containers. This made the application lot slower. 
+
+Configurations on localhost and render are not aligned. We focused more on the render side trying to make sure everything worked on that side rather than local. We had alot trouble figuring out the render configurations and decided not the mess the configurations anymore.
+
 
 ---
 
 ## Lessons learnt
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-Discuss in this section the things that you would have done differently if you started the project after this course ends.
 
-</bloquote>
+I would code the project from the scratch and not vibecode. Vibecoding is fun until you need to fix the code itself. It adds alot of additional code and complexity to the system. It also hinders the learning alot. We also set high goals because the project is basicly vibecoded.
 
-</details>
+I still feel I managed to learn the main goals of the course. I coded most of the exercises by myself. Last coding tasks were pretty hard for myself so I had to ask a little help from AI.
+
 
 ---
-
-
-:pencil2: *Write here your text*
-
----
-
-
 
 ## Comments about the project
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-Comment where you encountered the main difficulties while doing your project work. Discuss about the easiest/most difficult parts of the project. Provide convincing statements.
 
-</bloquote>
+Easy part of the project vibecoding. We managed to build features pretty quickly without any problems. This also made pivoting from structure to another easy. Hard part was fixing the vibecoded code. AI has a tendency to add additional stuff and complexity to the code. Trying to trim and figure out what code to keep was a nightmare. Fortunately, Matias was mainly keeping this nighmare away from me. 
 
-</details>
-
----
-
-:pencil2: *Write here your text*
+Leveraging AI in pivoting and keeping up with the API documentation was also smart and easy. If one had to keep up with the openapi documentation, it would be impossible.
 
 ---
 
 ## Comments about the course
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
 
-<bloquote>
-Make sincere comments about the course. How this course could be improved? What should be changed? What should not be changed?
-
-
-</bloquote>
-
-</details>
+I think exercises were good and learned alot. The project itself, myself didn't learn much but still managed to build something.
 
 ---
-
-:pencil2: *Write here your text*
-
----
-
-# Use of AI
-
-**AI is forbidden in this section**
